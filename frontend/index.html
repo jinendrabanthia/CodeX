@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Causal Analysis Chat</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>Causal Analysis over Conversational Data</header>
+    <div id="chat-container">
+        <div id="chat-messages">
+            <div class="message bot">Hi Adarsh! Ask about conversational outcomes, e.g., "Why do escalations occur?"</div>
+        </div>
+        <div id="input-container">
+            <input type="text" id="query-input" placeholder="Type your query...">
+            <button id="send-btn">Send</button>
+        </div>
+        <div id="loading" class="hidden">Loading...</div>
+        <button id="toggle-mode">Toggle Dark Mode</button>
+        <button id="export-report">Export Report</button>
+    </div>
+    <canvas id="causal-graph" width="800" height="400"></canvas>
+    <script src="script.js"></script>
+</body>
+</html>

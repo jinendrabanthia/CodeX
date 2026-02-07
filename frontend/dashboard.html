@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Causal Analysis Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200 min-h-screen">
+    <header class="bg-blue-600 text-white p-4 text-center text-xl font-bold">Causal Analysis Dashboard</header>
+    <nav class="text-center my-4">
+        <a href="/" class="text-blue-600 dark:text-blue-400 underline">Back to Chat</a> | 
+        <a href="/dashboard/pdf/" class="text-blue-600 dark:text-blue-400 underline">Export PDF Report</a>
+    </nav>
+    <div class="container mx-auto p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Metrics Cards -->
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
+            <h2 class="text-lg font-semibold mb-4">Judging Metrics</h2>
+            <div class="grid grid-cols-1 gap-4">
+                <div class="p-4 bg-blue-100 dark:bg-blue-900 rounded-md text-center">
+                    <p class="text-2xl font-bold text-blue-600 dark:text-blue-300">{{ metrics.id_recall }}</p>
+                    <p>ID Recall (Evidence Accuracy)</p>
+                </div>
+                <div class="p-4 bg-teal-100 dark:bg-teal-900 rounded-md text-center">
+                    <p class="text-2xl font-bold text-teal-600 dark:text-teal-300">{{ metrics.faithfulness }}</p>
+                    <p>Faithfulness (Hallucination Control)</p>
+                </div>
+                <div class="p-4 bg-green-100 dark:bg-green-900 rounded-md text-center">
+                    <p class="text-2xl font-bold text-green-600 dark:text-green-300">{{ metrics.relevancy }}</p>
+                    <p>Relevancy (Multi-Turn Consistency)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
+            <h2 class="text-lg font-semibold mb-4">Intent Distribution</h2>
+            <img src="data:image/png;base64,{{ intent_pie }}" alt="Intent Pie Chart" class="w-full">
+        </div>
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
+            <h2 class="text-lg font-semibold mb-4">Domain Breakdown</h2>
+            <img src="data:image/png;base64,{{ domain_bar }}" alt="Domain Bar Chart" class="w-full">
+        </div>
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
+            <h2 class="text-lg font-semibold mb-4">Interactions Over Time</h2>
+            <img src="data:image/png;base64,{{ time_line }}" alt="Time Line Chart" class="w-full">
+        </div>
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
+            <h2 class="text-lg font-semibold mb-4">Top Causal Factors</h2>
+            <img src="data:image/png;base64,{{ causal_bar }}" alt="Causal Bar Chart" class="w-full">
+        </div>
+
+        <!-- Queries Table -->
+        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg col-span-3">
+            <h2 class="text-lg font-semibold mb-4">Sample Queries with Evidence</h2>
+            <table class="w-full border-collapse border border-gray-300 dark:border-gray-600">
+                <thead>
+                    <tr class="bg-blue-200 dark:bg-blue-800">
+                        <th class="p-2 border">Query ID</th>
+                        <th class="p-2 border">Query</th>
+                        <th class="p-2 border">Category</th>
+                        <th class="p-2 border">System Output</th>
+                        <th class="p-2 border">Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for q in queries %}
+                    <tr class="hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <td class="p-2 border">{{ q.Query_Id }}</td>
+                        <td class="p-2 border">{{ q.Query }}</td>
+                        <td class="p-2 border">{{ q.Query_Category }}</td>
+                        <td class="p-2 border">{{ q.System_Output }}</td>
+                        <td class="p-2 border">{{ q.Remarks }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

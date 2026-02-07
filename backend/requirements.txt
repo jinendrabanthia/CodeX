@@ -1,0 +1,5 @@
+django
+djangorestframework
+torch
+numpy
+django-cors-headers
